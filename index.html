@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Display</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #0f2027, #203a43, #2c5364, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: Arial, sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fall linear infinite;
+            opacity: 0;
+        }
+        .container {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateZ(0);
+            position: relative;
+            z-index: 1;
+        }
+        img {
+            width: 500px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #bb0404;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+                width: 95%;
+                max-width: 100%;
+            }
+            
+            img {
+                width: 100%;
+                max-width: 400px;
+                height: auto;
+                aspect-ratio: 1 / 1;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            img {
+                max-width: 300px;
+            }
+            
+            h1 {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><big>Congratulations</big></h1>
+        <img src="images/image1.png" alt="Image 1">
+    </div>
+    
+    <script>
+        const colors = [
+            // Reds and Pinks
+            '#ff6b6b', '#ff7675', '#ff6348', '#fc5c65', '#eb3b5a', '#ee5a6f', '#c44569', '#fd79a8', '#fab1a0', '#cf6a87', '#e74c3c', '#e84393', '#d63031', '#ff4757', '#ff5252', '#ff1744',
+            // Oranges and Yellows
+            '#f9ca24', '#fdcb6e', '#ffeaa7', '#f8b500', '#f7b731', '#ffa502', '#ff9f1a', '#ffb142', '#ffdd59', '#ffd32a', '#ffc048', '#f39c12', '#f1c40f', '#ffeb3b', '#ffd700',
+            // Greens
+            '#00b894', '#00d2d3', '#1dd1a1', '#10ac84', '#20bf6b', '#55efc4', '#26de81', '#2ecc71', '#27ae60', '#00e676', '#00c853', '#69f0ae', '#4caf50', '#8bc34a', '#7bed9f',
+            // Blues and Cyans
+            '#4ecdc4', '#45b7d1', '#81ecec', '#00d2d3', '#74b9ff', '#a29bfe', '#3498db', '#2980b9', '#5f27cd', '#54a0ff', '#48dbfb', '#0abde3', '#00cec9', '#1e90ff', '#00bfff', '#40e0d0',
+            // Purples and Violets
+            '#6c5ce7', '#a29bfe', '#778beb', '#8e44ad', '#9b59b6', '#c44569', '#5f27cd', '#341f97', '#7d3ac1', '#b33dc6', '#9c27b0', '#ba68c8', '#ab47bc', '#ce93d8', '#ea80fc',
+            // Special Colors
+            '#dfe6e9', '#f8b500', '#ff6348', '#ffc7c7', '#ffe4e1', '#b8e6e6', '#d4a5a5', '#f6e58d', '#ffcccc', '#e0aaff', '#c9ada7', '#ffd6ff'
+        ];
+        
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            sparkle.style.backgroundColor = randomColor;
+            sparkle.style.boxShadow = `0 0 20px ${randomColor}, 0 0 30px ${randomColor}`;
+            
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = '-50px';
+            
+            const duration = 3 + Math.random() * 4;
+            sparkle.style.animationDuration = duration + 's';
+            
+            const delay = Math.random() * 2;
+            sparkle.style.animationDelay = delay + 's';
+            
+            const size = 4 + Math.random() * 8;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, (duration + delay) * 1000);
+        }
+        
+        // Create sparkles continuously
+        setInterval(createSparkle, 80);
+        
+        // Create initial batch
+        for (let i = 0; i < 50; i++) {
+            setTimeout(createSparkle, i * 50);
+        }
+    </script>
+</body>
+</html>
